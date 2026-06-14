@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Reza Store &bull; Misi Portal Akses</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none}
+        body{
+            background:url('https://f.top4top.io/p_3817ovkjm0.jpg') no-repeat center center fixed;
+            background-size:cover;
+            font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:2rem 1.5rem;
+            position:relative;
+            -webkit-tap-highlight-color:transparent;
+        }
+        body::before{
+            content:'';
+            position:fixed;
+            inset:0;
+            background:rgba(8,12,24,0.5);
+            z-index:0;
+        }
+        .card{
+            max-width:500px;
+            width:100%;
+            background:rgba(20,28,48,0.2);
+            backdrop-filter:blur(20px);
+            -webkit-backdrop-filter:blur(20px);
+            border-radius:2.5rem;
+            border:1px solid rgba(255,255,255,0.1);
+            box-shadow:0 30px 60px rgba(0,0,0,0.4);
+            overflow:hidden;
+            position:relative;
+            z-index:1;
+        }
+        .hero{
+            padding:2.5rem 2rem 2rem;
+            text-align:center;
+        }
+        .brand-icon{
+            width:64px;
+            height:64px;
+            border-radius:20px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin:0 auto 1.2rem;
+            overflow:hidden;
+            border:2px solid rgba(255,255,255,0.15);
+            box-shadow:0 8px 24px rgba(0,0,0,0.3);
+        }
+        .brand-icon img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            pointer-events:none;
+            -webkit-user-drag:none;
+        }
+        .hero h1{
+            font-size:1.8rem;
+            font-weight:800;
+            color:#FFFFFF;
+            margin-bottom:0.4rem;
+            letter-spacing:-0.5px;
+            line-height:1.3;
+        }
+        .hero .subtitle{
+            color:rgba(255,255,255,0.5);
+            font-weight:500;
+            font-size:0.9rem;
+            letter-spacing:0.3px;
+        }
+        .hero .subtitle span{
+            color:#FFD966;
+            font-weight:700;
+        }
+        .missions{
+            padding:0 1.8rem 1.8rem;
+            display:flex;
+            flex-direction:column;
+            gap:1rem;
+        }
+        .mission-item{
+            background:rgba(255,255,255,0.03);
+            backdrop-filter:blur(10px);
+            -webkit-backdrop-filter:blur(10px);
+            border-radius:1.5rem;
+            border:1px solid rgba(255,255,255,0.06);
+            transition:all 0.3s ease;
+            overflow:hidden;
+            cursor:pointer;
+            text-decoration:none;
+            color:inherit;
+            display:block;
+        }
+        .mission-item:hover{
+            background:rgba(255,255,255,0.06);
+            border-color:rgba(255,255,255,0.12);
+            transform:translateY(-2px);
+        }
+        .mission-item:active{
+            transform:scale(0.98);
+        }
+        .mission-inner{
+            display:flex;
+            align-items:center;
+            gap:1rem;
+            padding:1.2rem 1.3rem;
+        }
+        .platform-icon{
+            width:52px;
+            height:52px;
+            border-radius:16px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            flex-shrink:0;
+            transition:transform 0.3s ease;
+        }
+        .mission-item:hover .platform-icon{
+            transform:scale(1.08);
+        }
+        .platform-icon.tiktok{
+            background:rgba(37,244,238,0.12);
+            border:1px solid rgba(37,244,238,0.25);
+        }
+        .platform-icon.youtube{
+            background:rgba(255,0,0,0.12);
+            border:1px solid rgba(255,0,0,0.25);
+        }
+        .platform-icon.whatsapp{
+            background:rgba(37,211,102,0.12);
+            border:1px solid rgba(37,211,102,0.25);
+        }
+        .mission-info{
+            flex:1;
+            min-width:0;
+        }
+        .mission-info .platform-name{
+            font-size:1rem;
+            font-weight:700;
+            color:#FFFFFF;
+            letter-spacing:-0.2px;
+            margin-bottom:3px;
+        }
+        .mission-info .platform-desc{
+            font-size:0.72rem;
+            color:rgba(255,255,255,0.4);
+            font-weight:500;
+            letter-spacing:0.2px;
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow:ellipsis;
+        }
+        .mission-status{
+            display:flex;
+            align-items:center;
+            gap:6px;
+            flex-shrink:0;
+        }
+        .status-badge{
+            font-size:0.7rem;
+            font-weight:600;
+            padding:5px 12px;
+            border-radius:20px;
+            letter-spacing:0.3px;
+            transition:all 0.3s ease;
+        }
+        .status-badge.waiting{
+            background:rgba(255,255,255,0.05);
+            color:rgba(255,255,255,0.4);
+            border:1px solid rgba(255,255,255,0.08);
+        }
+        .status-badge.done{
+            background:rgba(37,211,102,0.15);
+            color:#4ADE80;
+            border:1px solid rgba(37,211,102,0.3);
+            animation:popBadge 0.4s cubic-bezier(0.3,1.4,0.6,1);
+        }
+        @keyframes popBadge{
+            0%{transform:scale(0.8);opacity:0}
+            100%{transform:scale(1);opacity:1}
+        }
+        .portal-notification{
+            margin:0 1.8rem 0;
+            padding:0.9rem 1.2rem;
+            background:rgba(37,211,102,0.1);
+            border:1px solid rgba(37,211,102,0.25);
+            border-radius:1rem;
+            display:none;
+            align-items:center;
+            gap:10px;
+            animation:slideDown 0.4s cubic-bezier(0.3,1.2,0.6,1);
+        }
+        .portal-notification.show{
+            display:flex;
+        }
+        @keyframes slideDown{
+            0%{opacity:0;transform:translateY(-10px)}
+            100%{opacity:1;transform:translateY(0)}
+        }
+        .portal-notification .portal-icon{
+            width:38px;
+            height:38px;
+            border-radius:50%;
+            background:rgba(37,211,102,0.2);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:1rem;
+            flex-shrink:0;
+        }
+        .portal-notification .portal-text{
+            flex:1;
+        }
+        .portal-notification .portal-text .portal-title{
+            font-weight:700;
+            font-size:0.85rem;
+            color:#4ADE80;
+            margin-bottom:2px;
+        }
+        .portal-notification .portal-text .portal-desc{
+            font-size:0.7rem;
+            color:rgba(255,255,255,0.5);
+        }
+        .footer-note{
+            padding:1.2rem 2rem;
+            text-align:center;
+            border-top:1px solid rgba(255,255,255,0.05);
+            font-size:0.7rem;
+            color:rgba(255,255,255,0.3);
+            font-weight:500;
+            letter-spacing:0.3px;
+        }
+        .footer-note i{
+            margin-right:4px;
+            font-size:0.65rem;
+        }
+        @media (max-width:480px){
+            body{padding:1rem}
+            .hero{padding:2rem 1.5rem 1.5rem}
+            .hero h1{font-size:1.5rem}
+            .missions{padding:0 1.2rem 1.5rem}
+            .portal-notification{margin:0 1.2rem 0}
+            .mission-inner{padding:1rem 1.1rem}
+            .platform-icon{width:46px;height:46px;border-radius:14px}
+            .mission-info .platform-name{font-size:0.9rem}
+            .mission-info .platform-desc{font-size:0.68rem}
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" src="https://k.top4top.io/m_3817r9vms1.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
+    <div class="card">
+        <div class="hero">
+            <div class="brand-icon">
+                <img src="https://a.top4top.io/p_381706avz3.jpg" alt="Reza Store" draggable="false">
+            </div>
+            <h1>Selesaikan 3 misi<br>untuk membuka portal</h1>
+            <p class="subtitle">Platform <span>Admin</span></p>
+        </div>
+        <div class="missions" id="missionsContainer">
+            <div class="mission-item" data-platform="tiktok" data-url="https://www.tiktok.com/@r245466?_r=1&_t=ZS-97ByL8loWaw">
+                <div class="mission-inner">
+                    <div class="platform-icon tiktok">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#25F4EE">
+                            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                        </svg>
+                    </div>
+                    <div class="mission-info">
+                        <div class="platform-name">TikTok</div>
+                        <div class="platform-desc">Follow akun mimin</div>
+                    </div>
+                    <div class="mission-status">
+                        <span class="status-badge waiting" data-status="tiktok">Buka</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mission-item" data-platform="youtube" data-url="https://youtube.com/@rejaxstoree?si=ZtACJGNslaufQBsQ">
+                <div class="mission-inner">
+                    <div class="platform-icon youtube">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#FF0000">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </div>
+                    <div class="mission-info">
+                        <div class="platform-name">YouTube</div>
+                        <div class="platform-desc">Subscribe akun mimin</div>
+                    </div>
+                    <div class="mission-status">
+                        <span class="status-badge waiting" data-status="youtube">Buka</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mission-item" data-platform="whatsapp" data-url="https://whatsapp.com/channel/0029VbClJLWH5JM15hvtaE43">
+                <div class="mission-inner">
+                    <div class="platform-icon whatsapp">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#25D366">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                        </svg>
+                    </div>
+                    <div class="mission-info">
+                        <div class="platform-name">WhatsApp</div>
+                        <div class="platform-desc">Ikuti saluran mimin</div>
+                    </div>
+                    <div class="mission-status">
+                        <span class="status-badge waiting" data-status="whatsapp">Buka</span>
+                    </div>
+                </div>
+            </div>
+            <div class="portal-notification" id="portalNotification">
+                <div class="portal-icon">&#128279;</div>
+                <div class="portal-text">
+                    <div class="portal-title" id="portalTitle">Portal terbuka!</div>
+                    <div class="portal-desc" id="portalDesc">1/3 misi selesai</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-note">
+            <i class="far fa-clock"></i> &copy; 2026 Reza Store &bull; Hak dilindungi
+        </div>
+    </div>
+    <script>
+        (function(){
+            const bgMusic=document.getElementById('bgMusic');
+            bgMusic.volume=0.5;
+            let musicStarted=false;
+            function startMusic(){
+                if(musicStarted)return;
+                musicStarted=true;
+                const playPromise=bgMusic.play();
+                if(playPromise!==undefined){
+                    playPromise.then(()=>{
+                        console.log('Musik berjalan');
+                    }).catch(err=>{
+                        console.log('Autoplay diblokir, menunggu interaksi');
+                        document.addEventListener('click',function retryPlay(){
+                            bgMusic.play().then(()=>{
+                                console.log('Musik berjalan setelah klik');
+                            }).catch(()=>{});
+                            document.removeEventListener('click',retryPlay);
+                        },{once:true});
+                        document.addEventListener('touchstart',function retryPlayTouch(){
+                            bgMusic.play().then(()=>{
+                                console.log('Musik berjalan setelah touch');
+                            }).catch(()=>{});
+                            document.removeEventListener('touchstart',retryPlayTouch);
+                        },{once:true});
+                    });
+                }
+            }
+            document.addEventListener('click',startMusic,{once:true});
+            document.addEventListener('touchstart',startMusic,{once:true});
+            document.addEventListener('scroll',startMusic,{once:true});
+            document.addEventListener('mousemove',startMusic,{once:true});
+            if(document.readyState==='complete'){
+                bgMusic.play().then(()=>{musicStarted=true;}).catch(()=>{});
+            }else{
+                window.addEventListener('load',()=>{
+                    bgMusic.play().then(()=>{musicStarted=true;}).catch(()=>{});
+                });
+            }
+            let completedMissions={tiktok:false,youtube:false,whatsapp:false};
+            function getCompletedCount(){
+                return Object.values(completedMissions).filter(v=>v).length;
+            }
+            function updatePortalNotification(){
+                const count=getCompletedCount();
+                const notif=document.getElementById('portalNotification');
+                const title=document.getElementById('portalTitle');
+                const desc=document.getElementById('portalDesc');
+                if(count===0){
+                    notif.classList.remove('show');
+                }else if(count===1){
+                    notif.classList.add('show');
+                    title.textContent='Misi pertama selesai!';
+                    desc.textContent='1/3 misi lanjutkan ke misi berikutnya';
+                }else if(count===2){
+                    notif.classList.add('show');
+                    title.textContent='Hampir sampai!';
+                    desc.textContent='2/3 misi satu lagi portal terbuka penuh';
+                }else if(count===3){
+                    notif.classList.add('show');
+                    title.textContent='Portal terbuka penuh!';
+                    desc.textContent='3/3 misi selesai akses eksklusif unlocked';
+                    notif.style.background='rgba(37,211,102,0.18)';
+                    notif.style.border='1px solid rgba(37,211,102,0.4)';
+                }
+            }
+            function updateStatusBadge(platform){
+                const badge=document.querySelector('.status-badge[data-status="'+platform+'"]');
+                if(badge){
+                    badge.textContent='Selesai';
+                    badge.classList.remove('waiting');
+                    badge.classList.add('done');
+                }
+            }
+            const missionItems=document.querySelectorAll('.mission-item');
+            missionItems.forEach(item=>{
+                item.addEventListener('click',function(e){
+                    e.preventDefault();
+                    const platform=this.dataset.platform;
+                    const url=this.dataset.url;
+                    if(!completedMissions[platform]){
+                        completedMissions[platform]=true;
+                        updateStatusBadge(platform);
+                        updatePortalNotification();
+                    }
+                    if(!musicStarted){
+                        bgMusic.play().then(()=>{musicStarted=true;}).catch(()=>{});
+                    }
+                    this.style.opacity='0.75';
+                    this.style.transition='opacity 0.15s ease';
+                    setTimeout(()=>{this.style.opacity='1';},150);
+                    setTimeout(()=>{window.open(url,'_blank','noopener,noreferrer');},200);
+                });
+            });
+        })();
+        document.addEventListener('contextmenu',function(e){e.preventDefault();return false;});
+        document.addEventListener('keydown',function(e){
+            if(e.ctrlKey&&(e.key==='c'||e.key==='u'||e.key==='s'||e.key==='a'||e.key==='p')){
+                e.preventDefault();return false;
+            }
+            if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&e.key==='I')||(e.ctrlKey&&e.shiftKey&&e.key==='J')||(e.ctrlKey&&e.key==='U')){
+                e.preventDefault();return false;
+            }
+        });
+        document.addEventListener('dragstart',function(e){e.preventDefault();return false;});
+        document.addEventListener('selectstart',function(e){e.preventDefault();return false;});
+    </script>
+</body>
+</html>
